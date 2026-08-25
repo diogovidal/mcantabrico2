@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Brand tokens — ported 1:1 from the live site, contrast-checked. */
+  --color-brand-primary: #262938;
+  --color-brand-secondary: #4b5169;
+  --color-brand-accent: #0069e6;
+  --color-brand-accent-on-dark: #2f8dff;
+  --color-background: #ffffff;
+  --color-background-dark: #1b1d29;
+  --color-surface: #f5f6f9;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #1b1d29;
+  --color-text-secondary: #5b6172;
+  --color-text-on-dark-primary: #ffffff;
+  --color-text-on-dark-secondary: #ffffffb8;
+  --color-border: #e3e5ec;
+  --color-border-on-dark: #ffffff24;
+  --color-google-star: #fbbc05;
+  --color-whatsapp: #075e54;
+
+  /* Tightened radius scale — precise/industrial rather than soft SaaS. */
+  --radius-btn: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-card-lg: 1.25rem;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+/* Reveal-on-scroll primitive, driven by the useReveal IntersectionObserver hook.
+   Starts muted/lowered, resolves to full opacity + position once visible. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms var(--ease-out-strong), transform 500ms var(--ease-out-strong);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal-group] > [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 450ms var(--ease-out-strong), transform 450ms var(--ease-out-strong);
+}
+
+[data-reveal-group].is-visible > [data-reveal-item] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-group] > [data-reveal-item] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Word-by-word tagline activation (landing-page-design B11). Each word sits
+   muted until the paragraph enters view, then resolves to full color in
+   reading order via its own transition-delay (set inline per word). */
+.tagline-word {
+  color: color-mix(in oklab, currentColor 30%, transparent);
+  transition: color 500ms var(--ease-out-strong);
+}
+
+[data-reveal].is-visible .tagline-word {
+  color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagline-word {
+    color: currentColor;
+    transition: none;
+  }
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-brand-accent);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 var(--radius-btn) 0;
+}
+.skip-link:focus {
+  left: 0;
+}
