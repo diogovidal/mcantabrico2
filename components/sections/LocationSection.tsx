@@ -6,8 +6,8 @@ import { business } from "@/lib/data";
 
 export function LocationSection() {
   return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section className="border-b border-border py-16 sm:py-20">
+      <div className="px-4 sm:px-8 lg:px-14">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="mb-4 text-xs font-bold tracking-widest text-brand-accent uppercase">Ubicación</p>

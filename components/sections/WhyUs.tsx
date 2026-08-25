@@ -4,54 +4,42 @@ import { Reveal } from "@/components/Reveal";
 import { whyUs, reviews } from "@/lib/data";
 
 const icons: Record<string, LucideIcon> = { Ear, MessageSquareText, Settings2, Users };
-// eva ruiz garcia's review names the mechanic directly — used here instead of
-// Carmen Pastor's, which is reserved as the full featured quote in Reviews.
+// eva ruiz garcia's review names the mechanic directly — real, verified.
 const featured = reviews[1];
 
 export function WhyUs() {
   return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="relative aspect-[4/3] w-full overflow-hidden rounded-card-lg lg:aspect-auto lg:h-full">
+    <section className="border-b border-border py-16 sm:py-20">
+      <div className="px-4 sm:px-8 lg:px-14">
+        <Reveal className="max-w-2xl">
+          <p className="mb-4 text-xs font-bold tracking-widest text-brand-accent uppercase">Por qué EMCantábrico</p>
+          <blockquote className="border-l-2 border-brand-accent pl-5 text-xl leading-snug text-text-primary text-balance sm:text-2xl">
+            “David un excelente profesional muy ordenado, meticuloso y preciso.”
+          </blockquote>
+          <p className="mt-3 pl-5 text-sm text-text-secondary">{featured.name} · reseña verificada de Google</p>
+        </Reveal>
+
+        <Reveal group className="mt-12 grid grid-cols-1 border-t border-l border-border sm:grid-cols-3">
+          <div data-reveal-item className="relative min-h-[240px] border-r border-b border-border sm:row-span-2">
             <Image
               src="/images/nave4.jpg"
               alt="Vehículo en el elevador durante una revisión en el taller EMCantábrico"
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 640px) 33vw, 100vw"
               className="object-cover"
             />
-          </Reveal>
-
-          <div>
-            <Reveal>
-              <p className="mb-4 text-xs font-bold tracking-widest text-brand-accent uppercase">Por qué EMCantábrico</p>
-              <blockquote className="border-l-2 border-brand-accent pl-5 text-xl leading-snug text-text-primary text-balance">
-                “David un excelente profesional muy ordenado, meticuloso y preciso.”
-              </blockquote>
-              <p className="mt-3 pl-5 text-sm text-text-secondary">
-                {featured.name} · reseña verificada de Google
-              </p>
-            </Reveal>
-
-            <Reveal group className="mt-10 divide-y divide-border border-t border-border">
-              {whyUs.map((item) => {
-                const Icon = icons[item.icon];
-                return (
-                  <div key={item.title} data-reveal-item className="flex gap-4 py-5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-accent/10 text-brand-accent">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="text-base font-bold text-text-primary">{item.title}</h3>
-                      <p className="mt-1 text-sm text-text-secondary">{item.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </Reveal>
           </div>
-        </div>
+          {whyUs.map((item) => {
+            const Icon = icons[item.icon];
+            return (
+              <div key={item.title} data-reveal-item className="border-r border-b border-border p-6 sm:p-8">
+                <Icon className="h-5 w-5 text-brand-accent" aria-hidden="true" />
+                <h3 className="mt-4 text-base font-bold text-text-primary">{item.title}</h3>
+                <p className="mt-2 text-sm text-text-secondary">{item.desc}</p>
+              </div>
+            );
+          })}
+        </Reveal>
       </div>
     </section>
   );

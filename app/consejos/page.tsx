@@ -22,8 +22,8 @@ export default function ConsejosPage() {
         }}
       />
 
-      <section className="bg-surface py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border bg-surface py-14 sm:py-20">
+        <div className="px-4 sm:px-8 lg:px-14">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary text-balance sm:text-5xl">Consejos</h1>
           <p className="mt-4 max-w-2xl text-lg text-text-secondary">
             Información práctica para entender mejor a tu coche y anticiparte a las averías más comunes.
@@ -32,7 +32,7 @@ export default function ConsejosPage() {
       </section>
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl px-4 sm:px-8 lg:px-14">
           <Reveal group className="divide-y divide-border border-t border-border">
             {sorted.map((post) => (
               <Link key={post.slug} href={`/consejos/${post.slug}`} data-reveal-item className="group flex flex-col gap-2 py-8">

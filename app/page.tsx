@@ -1,7 +1,7 @@
-import { Hero } from "@/components/sections/Hero";
+import { PosterIntro } from "@/components/sections/PosterIntro";
 import { SymptomRouter } from "@/components/sections/SymptomRouter";
 import { DiagnosisFeature } from "@/components/sections/DiagnosisFeature";
-import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ServicesBento } from "@/components/sections/ServicesBento";
 import { PhotoBreak } from "@/components/sections/PhotoBreak";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { TaglineReveal } from "@/components/sections/TaglineReveal";
@@ -13,10 +13,10 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <PosterIntro />
       <SymptomRouter />
       <DiagnosisFeature />
-      <ServicesSection />
+      <ServicesBento />
       <PhotoBreak />
       <WhyUs />
       <TaglineReveal />

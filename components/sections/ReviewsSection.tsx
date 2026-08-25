@@ -7,21 +7,20 @@ const [featured, ...rest] = reviews;
 
 export function ReviewsSection() {
   return (
-    <section className="bg-surface py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto mb-12 flex max-w-2xl flex-col items-center text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-text-primary text-balance sm:text-4xl">
+    <section className="border-b border-border py-16 sm:py-20">
+      <div className="px-4 sm:px-8 lg:px-14">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="text-2xl font-bold tracking-tight text-text-primary text-balance sm:text-3xl">
             Lo que dicen en Google
           </h2>
-          <div className="mt-4 flex items-center gap-2">
+          <div className="flex items-center gap-2 text-right">
             <StarRating rating={5} />
             <span className="text-sm font-bold text-text-primary">{business.rating.value}</span>
-            <span className="text-sm text-text-secondary">({business.rating.count} reseñas)</span>
           </div>
-        </Reveal>
+        </div>
 
-        {/* Featured pull-quote — full text, editorial scale. */}
-        <Reveal className="mx-auto mb-10 max-w-3xl rounded-card-lg border border-border bg-surface-elevated p-8 sm:p-10">
+        {/* Featured pull-quote — full text, editorial scale, no box. */}
+        <Reveal className="mt-10 max-w-3xl">
           <Quote className="h-8 w-8 text-brand-accent/30" aria-hidden="true" />
           <p className="mt-4 whitespace-pre-line text-xl leading-relaxed text-text-primary text-balance sm:text-2xl">
             {featured.text}
@@ -33,9 +32,10 @@ export function ReviewsSection() {
           </footer>
         </Reveal>
 
-        <div role="region" aria-label="Más reseñas de clientes en Google" className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 scrollbar-hide">
+        {/* The remaining four fit a static grid row — no carousel, nothing hidden. */}
+        <Reveal group className="mt-12 grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 lg:grid-cols-4">
           {rest.map((r) => (
-            <article key={r.name} className="w-[85%] shrink-0 snap-start rounded-card border border-border bg-surface-elevated p-6 sm:w-[46%] lg:w-[31%]">
+            <article key={r.name} data-reveal-item className="border-r border-b border-border p-6">
               <div className="mb-2 flex items-center justify-between">
                 <p className="text-sm font-semibold text-text-primary">{r.name}</p>
                 <p className="text-xs text-text-secondary">{r.timeLabel}</p>
@@ -44,9 +44,9 @@ export function ReviewsSection() {
               <p className="mt-3 line-clamp-5 text-sm text-text-secondary">{r.text}</p>
             </article>
           ))}
-        </div>
+        </Reveal>
 
-        <p className="mt-4 text-center text-xs text-text-secondary">Reseñas verificadas de Google</p>
+        <p className="mt-4 text-xs text-text-secondary">Reseñas verificadas de Google</p>
       </div>
     </section>
   );

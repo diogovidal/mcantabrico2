@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
+import { SideRail } from "@/components/SideRail";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { CookieConsent } from "@/components/CookieConsent";
 import { business } from "@/lib/data";
 import { autoRepairSchema } from "@/lib/schema";
@@ -54,13 +53,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(autoRepairSchema()) }}
         />
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <SideRail>
+          <main id="main">{children}</main>
+          <Footer />
+        </SideRail>
         <MobileActionBar />
-        <WhatsAppFloat />
         <CookieConsent />
       </body>
     </html>

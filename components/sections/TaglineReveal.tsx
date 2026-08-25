@@ -10,8 +10,8 @@ export function TaglineReveal() {
   const words = TEXT.split(" ");
 
   return (
-    <section className="border-y border-border bg-surface py-20 sm:py-28">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <section className="border-b border-border bg-surface py-20 sm:py-28">
+      <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
         <p
           ref={ref}
           data-reveal

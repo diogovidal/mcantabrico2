@@ -6,8 +6,8 @@ import { business, categories, servicesByCategory, waHref, waMessages } from "@/
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-24 border-t border-border-on-dark bg-background-dark pb-24 text-text-on-dark-secondary lg:pb-0">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+    <footer className="border-t border-border-on-dark bg-background-dark pb-24 text-text-on-dark-secondary lg:pb-0">
+      <div className="grid grid-cols-1 gap-10 px-4 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-14">
         <div>
           <Image src="/brand/logo.png" alt={business.legalName} width={1200} height={321} className="mb-4 h-9 w-auto" />
           <p className="text-sm leading-relaxed">
@@ -104,7 +104,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border-on-dark">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs sm:flex-row sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center justify-between gap-2 px-4 py-6 text-xs sm:flex-row sm:px-8 lg:px-14">
           <p>
             © {year} {business.legalName}. Todos los derechos reservados.
           </p>

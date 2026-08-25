@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 export default function PrivacidadPage() {
   return (
     <section className="py-14 sm:py-20">
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl px-4 sm:px-8 lg:px-14">
         <h1 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Política de privacidad</h1>
         <p className="mt-2 text-sm text-text-secondary">Última actualización: Pendiente de fecha de publicación</p>
 
-        <p className="mt-6 rounded-card border border-dashed border-border bg-surface p-5 text-sm leading-relaxed text-text-secondary">
+        <p className="mt-6 border-l-2 border-dashed border-border pl-5 text-sm leading-relaxed text-text-secondary">
           Este texto es una plantilla legal genérica generada como punto de partida. Antes de publicar el sitio, debe
           ser revisado y completado por un profesional legal y por el propietario del negocio (datos fiscales,
           inscripción registral y cualquier particularidad no cubierta aquí).

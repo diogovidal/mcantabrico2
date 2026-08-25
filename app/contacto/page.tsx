@@ -21,8 +21,8 @@ export default function ContactoPage() {
         }}
       />
 
-      <section className="bg-surface py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border bg-surface py-14 sm:py-20">
+        <div className="px-4 sm:px-8 lg:px-14">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary text-balance sm:text-5xl">Contacto</h1>
           <p className="mt-4 max-w-2xl text-lg text-text-secondary">
             Llámanos o escríbenos por WhatsApp para pedir cita. Estamos en el centro de Asturias.
@@ -31,7 +31,7 @@ export default function ContactoPage() {
       </section>
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-14">
           <Reveal>
             <a
               href={waHref(waMessages.cita)}

@@ -29,17 +29,15 @@ export default function TallerPage() {
         }}
       />
 
-      <section className="relative overflow-hidden bg-background-dark">
-        <div className="absolute inset-0">
-          <Image src="/images/nave2.jpg" alt="" fill className="object-cover opacity-40" sizes="100vw" priority />
-          <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/80 to-background-dark/40" />
-        </div>
-        <div className="relative mx-auto w-full max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
+      <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-background-dark">
+        <Image src="/images/nave2.jpg" alt="" fill className="object-cover" sizes="(min-width: 1024px) calc(100vw - 340px), 100vw" priority />
+        <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-background-dark/10" />
+        <div className="relative px-4 pb-14 sm:px-8 sm:pb-16 lg:px-14">
           <p className="mb-4 text-xs font-bold tracking-widest text-brand-accent-on-dark uppercase">Nuestro taller</p>
-          <h1 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
+          <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-white text-balance sm:text-6xl">
             Tu taller en el centro de Asturias
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-text-on-dark-secondary">
+          <p className="mt-5 max-w-xl text-lg text-text-on-dark-secondary">
             Un taller de electromecánica pensado para explicarte lo que le pasa a tu coche con claridad, y resolverlo
             con criterio técnico.
           </p>
@@ -49,11 +47,11 @@ export default function TallerPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border py-14 sm:py-20">
+        <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
           <Reveal>
             <h2 className="text-2xl font-bold text-text-primary">Nuestra historia</h2>
-            <p className="mt-4 rounded-card border border-dashed border-border bg-surface p-5 text-sm leading-relaxed text-text-secondary">
+            <p className="mt-4 border-l-2 border-dashed border-border pl-5 text-sm leading-relaxed text-text-secondary">
               Esta sección está reservada para la historia real del taller (año de inicio, trayectoria y experiencia
               del equipo). Se actualizará con la información que confirme el propietario, sin publicar datos
               estimados.
@@ -72,15 +70,15 @@ export default function TallerPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border bg-surface py-14 sm:py-20">
+        <div className="px-4 sm:px-8 lg:px-14">
           <Reveal>
             <h2 className="text-2xl font-bold text-text-primary">Instalaciones</h2>
             <p className="mt-2 text-sm text-text-secondary">Zona de espera para clientes, con total confort.</p>
           </Reveal>
-          <Reveal group className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Reveal group className="mt-8 grid grid-cols-1 border-t border-l border-border sm:grid-cols-3">
             {gallery.map((img) => (
-              <div key={img.src} data-reveal-item className="relative aspect-[4/3] overflow-hidden rounded-card">
+              <div key={img.src} data-reveal-item className="relative aspect-[4/3] border-r border-b border-border">
                 <Image src={img.src} alt={img.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
               </div>
             ))}
@@ -88,7 +86,7 @@ export default function TallerPage() {
 
           <Reveal className="mt-12">
             <h2 className="text-2xl font-bold text-text-primary">Equipamiento y capacidades técnicas</h2>
-            <p className="mt-4 rounded-card border border-dashed border-border bg-surface-elevated p-5 text-sm leading-relaxed text-text-secondary">
+            <p className="mt-4 border-l-2 border-dashed border-border pl-5 text-sm leading-relaxed text-text-secondary">
               El detalle de equipamiento y capacidades técnicas confirmadas se publicará aquí una vez validado por el
               propietario del taller.
             </p>
@@ -97,12 +95,12 @@ export default function TallerPage() {
       </section>
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
           <Reveal>
             <p className="mb-3 text-sm text-text-secondary">{business.address.full}</p>
             <MapConsent />
           </Reveal>
-          <Reveal className="mt-10 flex flex-col items-center gap-4 text-center">
+          <Reveal className="mt-10 flex flex-col items-start gap-4">
             <h2 className="text-2xl font-bold text-text-primary">Ven a conocernos</h2>
             <Button href={waHref(waMessages.cita)} external>
               Pedir cita por WhatsApp

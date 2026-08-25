@@ -6,7 +6,7 @@ import { business, waHref, waMessages } from "@/lib/data";
 export function FinalCTA() {
   return (
     <section className="bg-background-dark py-16 sm:py-20">
-      <Reveal className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
+      <Reveal className="flex flex-col items-center gap-6 px-4 text-center sm:px-8 lg:px-14">
         <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-text-on-dark-primary text-balance sm:text-4xl">
           ¿Necesitas revisar tu coche? Pide cita hoy mismo.
         </h2>

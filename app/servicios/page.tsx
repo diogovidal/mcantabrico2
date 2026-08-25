@@ -25,8 +25,8 @@ export default function ServiciosPage() {
         }}
       />
 
-      <section className="bg-surface py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border bg-surface py-14 sm:py-20">
+        <div className="px-4 sm:px-8 lg:px-14">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary text-balance sm:text-5xl">Servicios</h1>
           <p className="mt-4 max-w-2xl text-lg text-text-secondary">
             Mecánica, electromecánica y mantenimiento del automóvil en Asturias, explicado con claridad en cada paso.
@@ -35,7 +35,7 @@ export default function ServiciosPage() {
       </section>
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="px-4 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 gap-x-10 gap-y-14 lg:grid-cols-3">
             {cats.map((cat) => (
               <Reveal key={cat}>
@@ -64,7 +64,7 @@ export default function ServiciosPage() {
             ))}
           </div>
 
-          <Reveal className="mt-16 flex flex-col items-center gap-4 rounded-card-lg border border-border bg-surface p-8 text-center">
+          <Reveal className="mt-16 flex flex-col items-start gap-4 border-t border-border pt-10">
             <p className="text-lg font-bold text-text-primary">¿No sabes qué servicio necesitas?</p>
             <p className="max-w-md text-sm text-text-secondary">
               Cuéntanos qué le pasa a tu coche y te orientamos hacia el servicio adecuado.

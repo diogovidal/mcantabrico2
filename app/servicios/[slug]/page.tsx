@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(service.faq)) }} />
 
       <nav aria-label="Miga de pan" className="border-b border-border bg-surface py-3">
-        <div className="mx-auto flex w-full max-w-6xl gap-2 px-4 text-xs text-text-secondary sm:px-6 lg:px-8">
+        <div className="flex gap-2 px-4 text-xs text-text-secondary sm:px-8 lg:px-14">
           <Link href="/" className="hover:text-brand-accent">
             Inicio
           </Link>
@@ -58,8 +58,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </nav>
 
-      <section className="bg-surface py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border bg-surface py-14 sm:py-20">
+        <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
           <p className="mb-4 text-xs font-bold tracking-widest text-brand-accent uppercase">
             {categories[service.category]}
           </p>
@@ -73,8 +73,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border py-14 sm:py-20">
+        <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
           <Reveal>
             <h2 className="text-2xl font-bold text-text-primary">¿En qué consiste?</h2>
             <p className="mt-4 leading-relaxed text-text-secondary">{service.intro}</p>
@@ -108,13 +108,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="bg-background-dark py-14 text-text-on-dark-secondary sm:py-20">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
           <Reveal>
             <h2 className="text-2xl font-bold text-text-on-dark-primary">Cómo funciona el proceso</h2>
           </Reveal>
-          <Reveal group className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <Reveal group className="mt-8 grid grid-cols-1 border-t border-l border-border-on-dark sm:grid-cols-2">
             {service.proceso.map((step, i) => (
-              <div key={step.title} data-reveal-item className="rounded-card border border-border-on-dark bg-white/5 p-5">
+              <div key={step.title} data-reveal-item className="border-r border-b border-border-on-dark p-5">
                 <span className="font-mono text-xs text-brand-accent-on-dark">0{i + 1}</span>
                 <h3 className="mt-2 text-sm font-bold text-text-on-dark-primary">{step.title}</h3>
                 <p className="mt-1.5 text-sm">{step.desc}</p>
@@ -125,7 +125,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl px-4 sm:px-8 lg:px-14">
           <Reveal>
             <h2 className="text-2xl font-bold text-text-primary">Preguntas frecuentes</h2>
           </Reveal>
@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             ))}
           </Reveal>
 
-          <Reveal className="mt-14 flex flex-col items-center gap-4 rounded-card-lg border border-border bg-surface p-8 text-center">
+          <Reveal className="mt-14 flex flex-col items-start gap-4 border-t border-border pt-10">
             <p className="text-lg font-bold text-text-primary">¿Necesitas este servicio para tu coche?</p>
             <Button href={waHref(waMessages.cita)} external>
               Pedir cita por WhatsApp

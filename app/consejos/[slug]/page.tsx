@@ -44,7 +44,7 @@ export default async function ConsejoPage({ params }: { params: Promise<{ slug: 
       />
 
       <nav aria-label="Miga de pan" className="border-b border-border bg-surface py-3">
-        <div className="mx-auto flex w-full max-w-3xl gap-2 px-4 text-xs text-text-secondary sm:px-6 lg:px-8">
+        <div className="flex max-w-3xl gap-2 px-4 text-xs text-text-secondary sm:px-8 lg:px-14">
           <Link href="/" className="hover:text-brand-accent">
             Inicio
           </Link>
@@ -56,7 +56,7 @@ export default async function ConsejoPage({ params }: { params: Promise<{ slug: 
       </nav>
 
       <article className="py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl px-4 sm:px-8 lg:px-14">
           <time dateTime={post.date} className="font-mono text-xs text-text-secondary">
             {post.dateLabel}
           </time>
@@ -73,7 +73,7 @@ export default async function ConsejoPage({ params }: { params: Promise<{ slug: 
           </Reveal>
 
           {service && (
-            <Reveal className="mt-14 flex flex-col items-start gap-3 rounded-card-lg border border-border bg-surface p-6">
+            <Reveal className="mt-14 flex flex-col items-start gap-3 border-t border-border pt-8">
               <p className="text-xs font-bold tracking-widest text-text-secondary uppercase">¿Necesitas este servicio?</p>
               <Link href={`/servicios/${service.slug}`} className="inline-flex items-center gap-1 text-lg font-bold text-brand-accent hover:underline">
                 {service.navTitle}
